@@ -155,7 +155,7 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc
 .barrow .nm{width:42px;font-size:12.5px;color:var(--ink2);flex:0 0 42px}
 .barrow .track{flex:1;height:7px;background:#F1F3F6;border-radius:99px;overflow:hidden}
 .barrow .fill{height:100%;border-radius:99px;transition:width .4s ease}
-.barrow .vv{width:26px;text-align:right;font-size:12px;color:var(--ink3);flex:0 0 26px}
+.barrow .vv{text-align:right;font-size:12.5px;color:var(--ink2);font-weight:600;flex:0 0 auto;white-space:nowrap}
 
 /* ---- 预算 ---- */
 .brow{margin-top:15px}
@@ -257,6 +257,54 @@ nav .badge{position:absolute;top:0;left:50%;margin-left:4px;background:var(--bra
 .mrow .t2{font-size:11.5px;color:var(--ink3);margin-top:3px}
 .mrow .amt{font-size:15px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
 .mrow .amt.in{color:#0F9D58}
+
+/* ---- 花费统计 / 分类明细（v2.6.0） ---- */
+.taprow{cursor:pointer}
+.taprow:active{opacity:.55}
+.chev{color:var(--ink3);font-size:15px;line-height:1;font-weight:400;flex:0 0 auto}
+.brow .bnm{display:inline-flex;align-items:center;gap:4px}
+.entry{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.entry:active{opacity:.6}
+.entry .eico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#FFF3EC;color:#FF6B35;font-size:17px;font-weight:700;flex:0 0 38px}
+.entry .et{flex:1;min-width:0}
+.entry .et1{font-size:14.5px;font-weight:600}
+.entry .et2{font-size:12px;color:var(--ink3);margin-top:3px}
+.cathero{display:flex;align-items:center;gap:13px;margin:0 0 14px}
+.cathero .ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:19px;font-weight:600;flex:0 0 46px}
+.cathero .cn{font-size:19px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+.cathero .cm{font-size:12px;color:var(--ink3);margin-top:2px}
+.cattotal{font-size:29px;font-weight:700;letter-spacing:-.6px;line-height:1.2;margin-top:2px}
+.dayblock{padding:2px 14px 6px;margin-bottom:10px}
+.dayblock .dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0 6px;border-bottom:1px solid #F3F5F8}
+.dayblock .dh .dl{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.dayblock .dh .ds{font-size:13.5px;font-weight:700;white-space:nowrap}
+.dayblock .dh .dn{font-size:11px;color:var(--ink3);font-weight:400;margin-left:5px}
+#v-mstat .mstat .n{font-size:17px}
+.mssum{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:12px 0 11px;border-bottom:1px solid #F3F5F8}
+.mssum-n{font-size:26px;font-weight:700;letter-spacing:-.6px;line-height:1.2;margin-top:2px}
+.mssum-r{text-align:right;line-height:1.85}
+.srow{padding:12px 0;border-bottom:1px solid #F3F5F8;cursor:pointer}
+.srow:last-child{border-bottom:0}
+.srow:active{opacity:.75}
+.sline{display:flex;align-items:center;gap:8px}
+.sl{flex:1;min-width:0;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl .tag2{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#FFF3EC;color:#FF6B35;flex:0 0 auto}
+.sr{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.sc{font-size:11px;color:var(--ink3)}
+.sa{font-size:14.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+.strack{height:6px;background:#F1F3F6;border-radius:99px;overflow:hidden;margin-top:8px}
+.sfill{height:100%;border-radius:99px;background:linear-gradient(90deg,#FF9A3C,#FF6B35);transition:width .35s ease}
+.srow.zero{cursor:default}
+.srow.zero .sa{color:var(--ink3);font-weight:600}
+.srow.zero .sfill{background:#E9EBF0}
+.sdet{margin-top:10px;background:#FAFBFC;border-radius:12px;padding:2px 12px 4px;cursor:default}
+.sdet .ddl{font-size:11.5px;font-weight:700;color:var(--ink2);padding:9px 0 4px;display:flex;justify-content:space-between;gap:8px}
+.sdet .ddl+.ddl{border-top:1px dashed #E9EBF0;margin-top:4px}
+.sdet .mrow{padding:9px 0}
+.sdet .mrow .ci{width:28px;height:28px;border-radius:9px;font-size:12.5px;flex:0 0 28px}
+.sdet .mrow .t1{font-size:13.5px}
+.sdet .mrow .t2{font-size:11px}
+.sdet .mrow .amt{font-size:14px}
 
 /* ---- 便利贴 ---- */
 .todo-add,.saybar{display:flex;gap:8px;margin-bottom:16px}
@@ -446,9 +494,18 @@ nav .badge{position:absolute;top:0;left:50%;margin-left:4px;background:var(--bra
       <div id="mBudgetWarn"></div>
       <div class="card">
         <div class="h2" style="margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline">
-          <span>钱花在哪</span><span class="link" id="mBudgetSet">设预算</span>
+          <span>钱花在哪 <span class="pmeta" style="font-weight:400">· 点一类看每天明细</span></span><span class="link" id="mBudgetSet">设预算</span>
         </div>
         <div id="mCats"></div>
+      </div>
+      <div class="h2">花费统计</div>
+      <div class="card entry" id="mStatGo">
+        <div class="eico">¥</div>
+        <div class="et">
+          <div class="et1">按天 · 按周看花了多少</div>
+          <div class="et2" id="mStatBrief">今天 ¥0 · 本周 ¥0 · 本月 ¥0</div>
+        </div>
+        <span class="chev">›</span>
       </div>
       <div class="h2">近 6 个月支出</div>
       <div class="card" style="padding:12px 14px 10px">
@@ -456,6 +513,49 @@ nav .badge{position:absolute;top:0;left:50%;margin-left:4px;background:var(--bra
       </div>
       <div class="h2">明细 <span class="link" id="mAdd">＋ 记一笔</span></div>
       <div id="mList"></div>
+    </section>
+
+    <!-- 分类明细（点开「钱花在哪」里的某一类） -->
+    <section class="view" id="v-mcat">
+      <div class="back" data-back="money">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+        账本
+      </div>
+      <div class="card" style="padding:16px 16px 15px;margin-bottom:4px">
+        <div class="cathero" id="mcHero"></div>
+        <div class="pmeta" id="mcTotalL">本月共花</div>
+        <div class="cattotal" id="mcTotal">¥0</div>
+        <div class="seg" id="mcSeg" style="margin-top:12px">
+          <button data-p="month" class="on">本月</button>
+          <button data-p="year">本年</button>
+        </div>
+      </div>
+      <div class="h2">每天花了多少 <span class="pmeta" style="font-weight:400">点一笔可改 / 删除</span></div>
+      <div id="mcList"></div>
+    </section>
+
+    <!-- 花费统计（按天 / 按周） -->
+    <section class="view" id="v-mstat">
+      <div class="back" data-back="money">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+        账本
+      </div>
+      <div class="pmeta" style="margin:-4px 2px 12px">点开某一天 / 某一周，能看到里面每一笔；再点一笔可改</div>
+      <div class="mstat" style="margin-bottom:12px">
+        <div class="box"><div class="l">今天</div><div class="n out" id="msToday">¥0</div></div>
+        <div class="box"><div class="l">本周</div><div class="n out" id="msWeek">¥0</div></div>
+        <div class="box"><div class="l">本月</div><div class="n out" id="msMonth">¥0</div></div>
+      </div>
+      <div class="seg" id="msMode">
+        <button data-ms="day" class="on">按天</button>
+        <button data-ms="week">按周</button>
+      </div>
+      <div class="filters" id="msRange" style="margin:10px 0 6px"></div>
+      <div class="h2" id="msListH" style="margin-top:8px">每天花了多少</div>
+      <div class="card" style="padding:4px 16px 6px">
+        <div class="mssum" id="msSum"></div>
+        <div id="msList"></div>
+      </div>
     </section>
 
     <!-- 待办 -->
@@ -841,7 +941,7 @@ function tsub(k) { return TSUB[k] || TSUB.other; }
 
 var RKEY = "lifeKeeper.v1";
 var VERKEY = "lifeKeeper.appVer";
-var APP_VER = "2.5.0";
+var APP_VER = "2.6.0";
 var DATA_VER = 4;
 /* 安全版：CSP 里 connect-src 已经是 'none'，浏览器层面禁止一切外发请求。
    这里再加一层代码级的闸，双保险——就算以后 CSP 被谁放宽了，代码也不会去发。
@@ -891,7 +991,8 @@ function mcat(key) { return MCAT[key] || MCAT.other; }
 var DB = null;
 var state = { tab: "home", filter: "all", q: "", sheetId: null, pinBuf: "", pinMode: "unlock", toastTimer: null,
               mPeriod: "month", kbQ: "", kbTag: "", topicTopic: "", topicTouched: false,
-              topicView: "time", alarmIds: [], tFilter: "all" };
+              topicView: "time", alarmIds: [], tFilter: "all",
+              mCat: "", mStatMode: "day", mDayN: 14, mWeekN: 8, mStatOpen: "" };
 
 /* ================== 工具 ================== */
 function $(s, r) { return (r || document).querySelector(s); }
@@ -1548,6 +1649,109 @@ function inPeriod(ts, period) {
   return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth();
 }
 
+/* ================== 花费统计：按天 / 按周（v2.6.0） ==================
+   全部从 DB.money 现算，不加存储字段、不动数据格式。
+   周 = 周一到周日（国内习惯）；只统计支出（dir === "out"），收入不算。 */
+function round2(v) { return Math.round((Number(v) || 0) * 100) / 100; }
+function addDays(ts, n) {
+  var d = new Date(ts);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, d.getHours(), d.getMinutes(), d.getSeconds(), d.getMilliseconds()).getTime();
+}
+function startOfWeek(ts) {
+  var d = new Date(sod(ts));
+  var wd = (d.getDay() + 6) % 7; /* 周一 = 0 */
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() - wd).getTime();
+}
+/* [from, to) 里的支出合计 */
+function spendBetween(from, to) {
+  var s = 0;
+  DB.money.forEach(function (x) {
+    if (x.dir === "out" && x.ts >= from && x.ts < to) s += Number(x.amt) || 0;
+  });
+  return round2(s);
+}
+/* 一串支出 → 按天分组，新的在前；组内按时间倒序 */
+function groupByDay(list) {
+  var by = {}, out = [];
+  list.forEach(function (x) {
+    var k = sod(x.ts);
+    if (!by[k]) { by[k] = { ts: k, total: 0, count: 0, items: [] }; out.push(by[k]); }
+    by[k].total += Number(x.amt) || 0;
+    by[k].count++;
+    by[k].items.push(x);
+  });
+  out.sort(function (a, b) { return b.ts - a.ts; });
+  out.forEach(function (g) {
+    g.total = round2(g.total);
+    g.items.sort(function (a, b) { return b.ts - a.ts; });
+  });
+  return out;
+}
+function spendGroups(from, to) {
+  return groupByDay(DB.money.filter(function (x) {
+    return x.dir === "out" && x.ts >= from && x.ts < to;
+  }));
+}
+/* 近 days 天（含今天）每天的支出合计，旧的在前；没花钱的天也在，total 为 0 */
+function spendByDay(days, now) {
+  now = now || Date.now();
+  var today = sod(now), from = addDays(today, -(days - 1)), to = addDays(today, 1);
+  var map = {}, cnt = {};
+  DB.money.forEach(function (x) {
+    if (x.dir !== "out" || x.ts < from || x.ts >= to) return;
+    var k = sod(x.ts);
+    map[k] = (map[k] || 0) + (Number(x.amt) || 0);
+    cnt[k] = (cnt[k] || 0) + 1;
+  });
+  var out = [];
+  for (var i = 0; i < days; i++) {
+    var t = addDays(from, i);
+    out.push({ ts: t, total: round2(map[t] || 0), count: cnt[t] || 0 });
+  }
+  return out;
+}
+/* 近 weeks 周（含本周，周一到周日）每周的支出合计，旧的在前 */
+function spendByWeek(weeks, now) {
+  now = now || Date.now();
+  var mon = startOfWeek(now), from = addDays(mon, -(weeks - 1) * 7), to = addDays(mon, 7);
+  var map = {}, cnt = {};
+  DB.money.forEach(function (x) {
+    if (x.dir !== "out" || x.ts < from || x.ts >= to) return;
+    var k = startOfWeek(x.ts);
+    map[k] = (map[k] || 0) + (Number(x.amt) || 0);
+    cnt[k] = (cnt[k] || 0) + 1;
+  });
+  var out = [];
+  for (var i = 0; i < weeks; i++) {
+    var t = addDays(from, i * 7);
+    out.push({ ts: t, total: round2(map[t] || 0), count: cnt[t] || 0 });
+  }
+  return out;
+}
+/* 某个支出类别在「本月 / 本年」里按天花多少（点开分类看的那一页） */
+function catSpend(cat, period, now) {
+  now = now || Date.now();
+  var d = new Date(now), from, to;
+  if (period === "year") {
+    from = new Date(d.getFullYear(), 0, 1).getTime();
+    to = new Date(d.getFullYear() + 1, 0, 1).getTime();
+  } else {
+    from = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+    to = new Date(d.getFullYear(), d.getMonth() + 1, 1).getTime();
+  }
+  return groupByDay(DB.money.filter(function (x) {
+    return x.dir === "out" && x.cat === cat && x.ts >= from && x.ts < to;
+  }));
+}
+/* 一周的标题：12月8日 – 12月14日；跨年 / 不在今年会带上年份 */
+function weekLabel(ts) {
+  var a = new Date(ts), b = new Date(addDays(ts, 6)), ny = new Date().getFullYear();
+  var md = function (d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日"; };
+  var y1 = a.getFullYear(), y2 = b.getFullYear();
+  if (y1 !== y2) return y1 + "年" + md(a) + " – " + y2 + "年" + md(b);
+  return (y1 !== ny ? y1 + "年" : "") + md(a) + " – " + md(b);
+}
+
 /* ================== 渲染 ================== */
 function greet() {
   var h = new Date().getHours();
@@ -1593,6 +1797,8 @@ var HEAD = {
   feed: function () { return ["联网与隐私", "这一版不发任何请求"]; },
   topic: function () { return ["日记本", "说多少段，都在这一篇里"]; },
   remind: function () { return ["周期事务", "到点的事，我盯着"]; },
+  mcat: function () { return ["分类明细", "每天花了多少，点一笔能改"]; },
+  mstat: function () { return ["花费统计", "按天、按周看总共花了多少"]; },
   me: function () { return ["我的", "数据只存在这台设备里"]; }
 };
 function setHeader() {
@@ -1764,6 +1970,15 @@ function renderMoney() {
   be.textContent = (bal < 0 ? "-¥" : "¥") + fmtMoney(bal);
   be.style.color = bal < 0 ? "#E11D48" : "#0F9D58";
 
+  /* 「花费统计」入口上的一行速览：今天 / 本周 / 本月 */
+  var mb = $("#mStatBrief");
+  if (mb) {
+    var t0 = sod(Date.now()), w0 = startOfWeek(Date.now());
+    mb.textContent = "今天 ¥" + fmtMoney(spendBetween(t0, addDays(t0, 1))) +
+      " · 本周 ¥" + fmtMoney(spendBetween(w0, addDays(w0, 7))) +
+      " · 本月 ¥" + fmtMoney(sumAmt(moneyOut("month")));
+  }
+
   /* 分类占比 / 预算 */
   renderMoneyCats(p, outs);
   renderBudgetWarn(p);
@@ -1810,16 +2025,22 @@ function renderMoney() {
         (sumByDay[day] ? " · 支出 ¥" + fmtMoney(sumByDay[day]) : "") + "</div>";
       lastDay = day;
     }
-    var m = mcat(x.cat);
-    html += '<div class="card" style="padding:0 14px;margin-bottom:8px"><div class="mrow" data-m="' + x.id + '">' +
-      '<div class="ci" style="background:' + m.bg + ";color:" + m.c + '">' + m.ic + "</div>" +
-      '<div class="bt"><div class="t1">' + esc(x.t || m.n) + '</div>' +
-      '<div class="t2">' + m.n + " · " + fmtHM(x.ts) + "</div></div>" +
-      '<div class="amt' + (x.dir === "in" ? " in" : "") + '">' + (x.dir === "in" ? "+" : "−") + "¥" + fmtMoney(x.amt) + "</div>" +
-      "</div></div>";
+    html += moneyRowHtml(x, true);
   });
   if (list.length > 80) html += '<div class="pmeta" style="text-align:center;padding:8px 0">只显示最近 80 笔</div>';
   $("#mList").innerHTML = html;
+}
+
+/* 一笔流水的行（账本、分类明细、按天/按周展开都用它） */
+function moneyRowHtml(x, wrapCard) {
+  var m = mcat(x.cat);
+  var row = '<div class="mrow" data-m="' + x.id + '">' +
+    '<div class="ci" style="background:' + m.bg + ";color:" + m.c + '">' + m.ic + "</div>" +
+    '<div class="bt"><div class="t1">' + esc(x.t || m.n) + '</div>' +
+    '<div class="t2">' + m.n + " · " + fmtHM(x.ts) + "</div></div>" +
+    '<div class="amt' + (x.dir === "in" ? " in" : "") + '">' + (x.dir === "in" ? "+" : "−") + "¥" + fmtMoney(x.amt) + "</div>" +
+    "</div>";
+  return wrapCard ? '<div class="card" style="padding:0 14px;margin-bottom:8px">' + row + "</div>" : row;
 }
 
 /* ================== 预算 ================== */
@@ -1877,7 +2098,8 @@ function renderMoneyCats(p, outs) {
     var low = r.left >= 0 && r.left <= r.b * 0.2;
     var color = r.left < 0 ? "#E11D48" : low ? "#EF9F27" : m.c;
     var cls = r.left < 0 ? "over" : low ? "low" : "";
-    html += '<div class="brow"><div class="bhead"><span class="bnm">' + m.n + '</span>' +
+    html += '<div class="brow taprow" data-cat="' + r.k + '"><div class="bhead"><span class="bnm">' + m.n +
+      '<span class="chev">›</span></span>' +
       '<span class="bleft ' + cls + '">' + (r.left < 0 ? "超 ¥" + fmtMoney(-r.left) : "剩 ¥" + fmtMoney(r.left)) + "</span></div>" +
       '<div class="btrack"><div class="bfill" style="width:' + pct + "%;background:" + color + '"></div></div>' +
       '<div class="bsub">已用 ¥' + fmtMoney(r.u) + " / ¥" + fmtMoney(r.b) + (pctRaw > 100 ? " · " + pctRaw + "%" : "") + "</div></div>";
@@ -1891,9 +2113,10 @@ function renderMoneyCats(p, outs) {
     var mx = others[0].u || 1;
     others.forEach(function (o) {
       var m = mcat(o.k);
-      html += '<div class="barrow"><div class="nm">' + m.n + "</div>" +
+      html += '<div class="barrow taprow" data-cat="' + o.k + '"><div class="nm">' + m.n + "</div>" +
         '<div class="track"><div class="fill" style="width:' + Math.max(4, Math.round(o.u / mx * 100)) + "%;background:" + m.c + '"></div></div>' +
-        '<div class="vv" style="width:56px;flex:0 0 56px">' + fmtMoney(o.u) + "</div></div>";
+        '<div class="vv">' + fmtMoney(o.u) + "</div>" +
+        '<span class="chev">›</span></div>';
     });
   }
   box.innerHTML = html;
@@ -1970,6 +2193,129 @@ function openBudgetSheet() {
     var n = Object.keys(nb).length;
     toast(n ? "已设好 " + n + " 个分类的预算" : "预算已清空");
   };
+}
+
+/* ================== 分类明细页：点开一类，看每天花了多少 ================== */
+function openMoneyCat(cat) {
+  if (!MCAT[cat] || MCAT[cat].dir === "in") return;
+  state.mCat = cat;
+  state.mStatOpen = "";
+  go("mcat");
+}
+
+function renderMoneyCat() {
+  var cat = MCAT[state.mCat] ? state.mCat : "food";
+  var m = mcat(cat);
+  var p = state.mPeriod === "year" ? "year" : "month";
+  var pl = p === "year" ? "本年" : "本月";
+  $$("#mcSeg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-p") === p); });
+
+  var groups = catSpend(cat, p);
+  var total = 0, n = 0, days = groups.length;
+  groups.forEach(function (g) { total += g.total; n += g.count; });
+  total = round2(total);
+
+  $("#mcHero").innerHTML =
+    '<div class="ci" style="background:' + m.bg + ";color:" + m.c + '">' + m.ic + "</div>" +
+    '<div style="flex:1;min-width:0"><div class="cn">' + m.n + "</div>" +
+    '<div class="cm">' + pl + (days ? " · " + days + " 天有支出 · " + n + " 笔" : " · 还没有支出记录") + "</div></div>";
+  $("#mcTotalL").textContent = pl + "「" + m.n + "」共花";
+  $("#mcTotal").textContent = "¥" + fmtMoney(total);
+
+  var box = $("#mcList");
+  if (!groups.length) {
+    box.innerHTML = '<div class="empty">' + pl + "还没有「" + m.n + "」支出<br>回账本记一笔，或切到本年看看</div>";
+    return;
+  }
+  var left = 200, shown = 0, html = "";
+  for (var i = 0; i < groups.length && left > 0; i++) {
+    var g = groups[i], d = new Date(g.ts), diff = dayDiff(g.ts);
+    var items = g.items.slice(0, left);
+    left -= items.length; shown += items.length;
+    html += '<div class="dayblock card">' +
+      '<div class="dh"><span class="dl">' + (d.getMonth() + 1) + "月" + d.getDate() + "日 周" + "日一二三四五六"[d.getDay()] +
+        (diff === 0 ? " · 今天" : diff === -1 ? " · 昨天" : "") + "</span>" +
+      '<span class="ds">¥' + fmtMoney(g.total) + '<span class="dn">' + g.count + " 笔</span></span></div>" +
+      items.map(function (x) { return moneyRowHtml(x, false); }).join("") +
+      "</div>";
+  }
+  if (shown < n) html += '<div class="pmeta" style="text-align:center;padding:8px 0">只显示最近 ' + shown + " 笔（共 " + n + " 笔）</div>";
+  box.innerHTML = html;
+}
+
+/* ================== 花费统计页：按天 / 按周 ================== */
+var STAT_DAY = [7, 14, 30];
+var STAT_WEEK = [4, 8, 26];
+
+function renderMoneyStat() {
+  var mode = state.mStatMode === "week" ? "week" : "day";
+  var now = Date.now(), today = sod(now), mon = startOfWeek(now);
+  $$("#msMode button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-ms") === mode); });
+
+  /* 顶部三个数：今天 / 本周 / 本月，一眼就知道大概 */
+  $("#msToday").textContent = "¥" + fmtMoney(spendBetween(today, addDays(today, 1)));
+  $("#msWeek").textContent = "¥" + fmtMoney(spendBetween(mon, addDays(mon, 7)));
+  $("#msMonth").textContent = "¥" + fmtMoney(sumAmt(moneyOut("month")));
+
+  var ranges = mode === "day" ? STAT_DAY : STAT_WEEK;
+  var curN = mode === "day" ? (state.mDayN || 14) : (state.mWeekN || 8);
+  if (ranges.indexOf(curN) < 0) curN = ranges[1];
+  $("#msRange").innerHTML = ranges.map(function (n) {
+    return '<button class="fchip' + (n === curN ? " on" : "") + '" data-msn="' + n + '">近 ' + n + (mode === "day" ? " 天" : " 周") + "</button>";
+  }).join("");
+
+  var rows = mode === "day" ? spendByDay(curN, now) : spendByWeek(curN, now);
+  var total = 0, cnt = 0, mx = 0;
+  rows.forEach(function (r) { total += r.total; cnt += r.count; if (r.total > mx) mx = r.total; });
+  total = round2(total);
+  var unit = mode === "day" ? "天" : "周";
+  $("#msSum").innerHTML =
+    '<div><div class="pmeta">近 ' + curN + " " + unit + '共花</div><div class="mssum-n">¥' + fmtMoney(total) + "</div></div>" +
+    '<div class="mssum-r"><div class="pmeta">' + (mode === "day" ? "日均" : "周均") + " ¥" + fmtMoney(total / curN) + "</div>" +
+    '<div class="pmeta">' + (cnt ? "共 " + cnt + " 笔" : "这段时间还没记过支出") + "</div></div>";
+  $("#msListH").textContent = mode === "day" ? "每天花了多少" : "每周花了多少";
+
+  var thisW = mon, lastW = addDays(mon, -7), html = "";
+  rows.slice().reverse().forEach(function (r) {
+    var key = (mode === "day" ? "d:" : "w:") + r.ts;
+    var open = r.total > 0 && state.mStatOpen === key;
+    var tag = "", lb = "";
+    if (mode === "day") {
+      var d = new Date(r.ts), diff = dayDiff(r.ts, now);
+      lb = (d.getMonth() + 1) + "月" + d.getDate() + "日 周" + "日一二三四五六"[d.getDay()];
+      if (diff === 0) tag = "今天"; else if (diff === -1) tag = "昨天";
+    } else {
+      lb = weekLabel(r.ts);
+      if (r.ts === thisW) tag = "本周"; else if (r.ts === lastW) tag = "上周";
+    }
+    var w = r.total > 0 && mx > 0 ? Math.max(4, Math.round(r.total / mx * 100)) : 0;
+    html += '<div class="srow' + (r.total > 0 ? "" : " zero") + (open ? " open" : "") + '" data-srow="' + key + '">' +
+      '<div class="sline"><div class="sl">' + (tag ? '<span class="tag2">' + tag + "</span>" : "") + lb + "</div>" +
+      '<div class="sr">' + (r.count ? '<span class="sc">' + r.count + " 笔</span>" : "") +
+      '<span class="sa">¥' + fmtMoney(r.total) + "</span>" +
+      '<span class="chev">' + (r.total > 0 ? (open ? "▾" : "›") : "") + "</span></div></div>" +
+      '<div class="strack"><div class="sfill" style="width:' + w + '%"></div></div>';
+    if (open) {
+      var to = addDays(r.ts, mode === "day" ? 1 : 7);
+      html += '<div class="sdet">' + spendGroupsHtml(r.ts, to, mode === "week") + "</div>";
+    }
+    html += "</div>";
+  });
+  $("#msList").innerHTML = html;
+}
+
+/* 某一段 [from,to) 里的支出：按天分组渲染；按周看时每天带一行小计 */
+function spendGroupsHtml(from, to, withDayHead) {
+  var groups = spendGroups(from, to), html = "";
+  groups.forEach(function (g) {
+    if (withDayHead) {
+      var d = new Date(g.ts), diff = dayDiff(g.ts);
+      html += '<div class="ddl"><span>' + (d.getMonth() + 1) + "月" + d.getDate() + "日 周" + "日一二三四五六"[d.getDay()] +
+        (diff === 0 ? " · 今天" : diff === -1 ? " · 昨天" : "") + "</span><span>¥" + fmtMoney(g.total) + "</span></div>";
+    }
+    g.items.forEach(function (x) { html += moneyRowHtml(x, false); });
+  });
+  return html;
 }
 
 /* ================== 闹钟 ================== */
@@ -2720,6 +3066,8 @@ function renderAll() {
   if (state.tab === "todo") renderTodo();
   if (state.tab === "kb") renderKb();
   if (state.tab === "remind") renderRemind();
+  if (state.tab === "mcat") renderMoneyCat();
+  if (state.tab === "mstat") renderMoneyStat();
   if (state.tab === "topic") renderTopic();
   if (state.tab === "me") renderMe();
   renderBadge();
@@ -4233,6 +4581,8 @@ var VIEWS = {
   time:   { el: "v-time",   nav: "home"  },
   topic:  { el: "v-topic",  nav: "me"    },
   remind: { el: "v-remind", nav: "me"    },
+  mcat:   { el: "v-mcat",   nav: "money" },
+  mstat:  { el: "v-mstat",  nav: "money" },
   feed:   { el: "v-feed",   nav: "me"    }
 };
 function go(tab) {
@@ -4249,6 +4599,8 @@ function go(tab) {
   if (tab === "todo") renderTodo();
   if (tab === "kb") renderKb();
   if (tab === "remind") renderRemind();
+  if (tab === "mcat") renderMoneyCat();
+  if (tab === "mstat") renderMoneyStat();
   if (tab === "topic") {
     /* 第一次进来默认停在"你现在正在记的那个合集"，不然容易记错地方 */
     if (!state.topicTouched) state.topicTopic = curTopic();
@@ -4434,6 +4786,49 @@ function bind() {
   $("#mList").addEventListener("click", function (e) {
     var row = e.target.closest ? e.target.closest("[data-m]") : null;
     if (row) openMoneySheet(row.getAttribute("data-m"));
+  });
+  /* 点「钱花在哪」里的某一类 → 分类明细页 */
+  $("#mCats").addEventListener("click", function (e) {
+    var row = e.target.closest ? e.target.closest("[data-cat]") : null;
+    if (row) openMoneyCat(row.getAttribute("data-cat"));
+  });
+  $("#mStatGo").onclick = function () { state.mStatOpen = ""; go("mstat"); };
+
+  /* ---- 分类明细页 ---- */
+  $$("#mcSeg button").forEach(function (b) {
+    b.onclick = function () { state.mPeriod = b.getAttribute("data-p"); renderMoneyCat(); };
+  });
+  $("#mcList").addEventListener("click", function (e) {
+    var row = e.target.closest ? e.target.closest("[data-m]") : null;
+    if (row) openMoneySheet(row.getAttribute("data-m"));
+  });
+
+  /* ---- 花费统计页：按天 / 按周 ---- */
+  $$("#msMode button").forEach(function (b) {
+    b.onclick = function () {
+      state.mStatMode = b.getAttribute("data-ms");
+      state.mStatOpen = "";
+      renderMoneyStat();
+    };
+  });
+  $("#msRange").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-msn]") : null;
+    if (!b) return;
+    var n = parseInt(b.getAttribute("data-msn"), 10);
+    if (state.mStatMode === "week") state.mWeekN = n; else state.mDayN = n;
+    state.mStatOpen = "";
+    renderMoneyStat();
+  });
+  $("#msList").addEventListener("click", function (e) {
+    var t = e.target;
+    var rec = t.closest ? t.closest("[data-m]") : null;
+    if (rec) { openMoneySheet(rec.getAttribute("data-m")); return; }
+    var row = t.closest ? t.closest("[data-srow]") : null;
+    if (!row || row.classList.contains("zero")) return;
+    if (t.closest(".sdet")) return;
+    var key = row.getAttribute("data-srow");
+    state.mStatOpen = state.mStatOpen === key ? "" : key;
+    renderMoneyStat();
   });
 
   /* ---- 待办 ---- */
